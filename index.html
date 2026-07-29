@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Input Showcase</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif;
+            -webkit-font-smoothing:antialiased;
+            background:transparent;
+            display:flex;align-items:center;justify-content:center;
+            width:100%;
+            min-height:100vh;
+        }
+
+        .phone-outer {
+            width:270px;
+            height:544px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+
+        .phone-wrapper {
+            transform: scale(1.2294);
+            transform-origin: center center;
+            flex-shrink:0;
+        }
+
+        .phone{
+            width:210px;height:442.5px;
+            border-radius:36px;
+            background:#000;
+            padding:6px;position:relative;
+            box-shadow:
+                0 0 0 1.5px #2f5fae,
+                0 0 0 3px #0a1e42;
+            overflow:visible;
+        }
+
+        .phone-notch{
+            position:absolute;top:0;left:50%;transform:translateX(-50%);
+            width:82px;height:20px;background:#000;
+            border-radius:0 0 14px 14px;z-index:60;
+            display:flex;align-items:center;justify-content:center;gap:10px;
+            padding-bottom:2px;
+        }
+        .phone-notch .speaker{width:26px;height:3px;background:#222;border-radius:2px}
+        .phone-notch .camera{width:5px;height:5px;background:#222;border-radius:50%}
+
+        .screen{
+            width:100%;height:100%;border-radius:30px;
+            overflow:hidden;background:#fff;
+            display:flex;flex-direction:column;
+            box-shadow:0 0 0 1px #000;
+            position:relative;
+        }
+
+        .header-wrap{background:#002677;flex-shrink:0}
+        .status-bar{
+            height:22px;
+            display:flex;align-items:center;justify-content:space-between;
+            padding:0 14px;flex-shrink:0;
+        }
+        .status-bar .time{font-size:7.5px;font-weight:600;color:#fff;letter-spacing:.2px}
+        .status-bar .icons{display:flex;gap:2px;align-items:center}
+        .status-bar .icons svg{width:8px;height:8px}
+
+        .app-header{padding:4px 10px 0;flex-shrink:0}
+        .header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+        .back-arrow{width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+        .back-arrow svg{width:10px;height:10px}
+        .header-title{font-size:10px;font-weight:600;color:#fff;flex:1;text-align:center;letter-spacing:.1px}
+        .header-right{display:flex;gap:4px;align-items:center}
+        .header-icon-btn{
+            width:18px;height:18px;background:rgba(0,0,0,.25);
+            border-radius:4px;display:flex;align-items:center;justify-content:center;
+            position:relative;
+        }
+        .header-icon-btn svg{width:10px;height:10px}
+        .notif-dot{
+            position:absolute;top:-2px;right:-2px;
+            width:7px;height:7px;background:#E53935;
+            border-radius:50%;border:1px solid #002677;
+            display:flex;align-items:center;justify-content:center;
+        }
+        .notif-dot span{font-size:3.5px;color:#fff;font-weight:700}
+
+        .tabs{display:flex;margin-top:4px;padding-bottom:6px}
+        .tab{
+            flex:1;text-align:center;padding:6px 0 6px;
+            font-size:8px;font-weight:500;color:rgba(255,255,255,.5);
+            position:relative;letter-spacing:.1px;
+        }
+        .tab.active{color:#fff;font-weight:600}
+        .tab.active::after{
+            content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;
+            background:#fff;border-radius:2px 2px 0 0;
+        }
+
+        .form-area{
+            flex:1;overflow:hidden;padding:10px 12px 0;
+        }
+
+        .field{margin-bottom:10px}
+        .field-label{font-size:8px;font-weight:700;color:#1a1a1a;margin-bottom:3px;letter-spacing:.05px}
+        .field-box{
+            width:100%;height:24px;border:1px solid #C4C4C4;border-radius:4px;
+            padding:0 24px 0 8px;display:flex;align-items:center;
+            background:#fff;position:relative;
+        }
+        .field-box span{font-size:7px;color:#9E9E9E;letter-spacing:.05px}
+        .field-box .chev{position:absolute;right:6px;top:0;height:24px;width:12px;display:flex;align-items:center;justify-content:center}
+        .field-box .chev svg{width:10px;height:10px}
+        .field-box.no-chev{padding:0 8px}
+
+        .date-field{position:relative;margin-bottom:10px}
+        .date-input-wrap{position:relative;width:100%;height:24px}
+        .date-input{
+            width:100%;height:24px;border:1px solid #C4C4C4;border-radius:4px;
+            padding:0 24px 0 8px;font-size:7px;font-family:inherit;
+            color:#1a1a1a;background:#fff;outline:none;
+            transition:all .25s ease;pointer-events:none;letter-spacing:.05px;
+        }
+        .date-input::placeholder{color:#9E9E9E}
+        .date-input.focus{border-color:#2E5DAA;box-shadow:0 0 0 1.5px rgba(46,93,170,.15)}
+
+        .date-icon{
+            position:absolute;right:6px;top:0;height:24px;width:12px;
+            display:flex;align-items:center;justify-content:center;
+            transition:transform .12s ease;
+        }
+        .date-icon svg{width:12px;height:12px;display:block;transition:stroke .12s ease}
+        .date-icon.pressed{transform:scale(.85)}
+        .date-icon.active svg{stroke:#2E5DAA}
+
+        /* Bottom-sheet date wheel picker — native mobile pattern (iOS wheel), not an inline web dropdown */
+        .sheet-scrim{
+            position:absolute;inset:0;background:rgba(0,0,0,0);
+            pointer-events:none;transition:background .3s ease;z-index:40;
+        }
+        .sheet-scrim.show{background:rgba(0,0,0,.45)}
+
+        .date-sheet{
+            position:absolute;left:0;right:0;bottom:0;background:#fff;
+            border-radius:14px 14px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.18);
+            transform:translateY(100%);
+            transition:transform .5s cubic-bezier(.32,.72,0,1);
+            z-index:41;padding:0 10px 16px;
+        }
+        .date-sheet.show{transform:translateY(0)}
+        .sheet-grabber{width:34px;height:4px;background:#D6D6DA;border-radius:2px;margin:7px auto 6px}
+        .sheet-header{
+            display:flex;align-items:center;justify-content:space-between;gap:6px;
+            padding-bottom:9px;border-bottom:1px solid #eee;margin-bottom:10px;
+        }
+        .sheet-btn{
+            font-size:9px;color:#2E5DAA;font-weight:700;padding:2px 4px;
+            border-radius:3px;transition:opacity .15s ease;flex-shrink:0;
+        }
+        .sheet-btn.pressed{opacity:.35}
+        .sheet-title{
+            font-size:9px;font-weight:700;color:#1a1a1a;
+            flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+            text-align:left;
+        }
+
+        .wheel-row{
+            position:relative;display:flex;justify-content:center;gap:8px;height:90px;
+            -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 18px, #000 72px, transparent 90px);
+            mask-image:linear-gradient(to bottom, transparent 0, #000 18px, #000 72px, transparent 90px);
+        }
+        .wheel-col{width:54px;flex-shrink:0;height:90px;overflow:hidden;position:relative}
+        .wheel-col ul{list-style:none}
+        .wheel-col li{
+            height:18px;line-height:18px;text-align:center;font-size:10.5px;color:#333;
+            transition:transform .9s cubic-bezier(.22,.9,.32,1);
+        }
+        .wheel-list{transition:transform .9s cubic-bezier(.22,.9,.32,1)}
+        .wheel-band{
+            position:absolute;left:2px;right:2px;top:36px;height:18px;
+            border-top:1px solid #ddd;border-bottom:1px solid #ddd;
+            pointer-events:none;z-index:1;
+        }
+
+        /* Fake on-screen keyboard — mobile-native pattern: slides up from bottom on text-field focus */
+        .kb-accessory{
+            position:absolute;left:0;right:0;bottom:0;background:#f7f7f8;
+            border-top:1px solid #d0d0d0;transform:translateY(100%);
+            transition:transform .5s cubic-bezier(.32,.72,0,1);z-index:50;
+        }
+        .kb-accessory.show{transform:translateY(0)}
+        .kb-done-bar{
+            display:flex;justify-content:flex-end;align-items:center;
+            padding:4px 8px;border-bottom:1px solid #ddd;height:20px;
+            background:#fff;
+        }
+        .kb-done-bar .sheet-btn{color:#2E5DAA}
+        .kb-suggestions{
+            display:flex;align-items:stretch;height:22px;background:#f7f7f8;
+            border-bottom:1px solid #d7d7db;
+        }
+        .kb-suggestions span{
+            flex:1;display:flex;align-items:center;justify-content:center;
+            font-size:8px;color:#1a1a1a;position:relative;
+        }
+        .kb-suggestions span:not(:last-child)::after{
+            content:'';position:absolute;right:0;top:20%;bottom:20%;width:1px;background:#d7d7db;
+        }
+        .keyboard{background:#d1d4da;padding:5px 3px 10px;position:relative}
+        .kb-row{display:flex;justify-content:center;gap:4px;margin-bottom:4px}
+        .kb-key{
+            background:#fff;border-radius:5px;height:28px;flex:1;
+            box-shadow:0 1px 0 rgba(0,0,0,.25);font-size:9.5px;font-weight:500;
+            display:flex;align-items:center;justify-content:center;color:#1a1a1a;
+            transition:background .1s ease;
+        }
+        .kb-key.wide{flex:1.5;background:#b8bcc4;color:#333;font-size:8px}
+        .kb-key.space{flex:6}
+        .kb-key.active{background:#a9adb6}
+        .kb-numbers{display:none}
+        .keyboard.numeric-mode .kb-letters{display:none}
+        .keyboard.numeric-mode .kb-numbers{display:block}
+
+        /* iOS-style key press callout — top/left set from JS to sit directly above the
+           key, bottom edge overlapping a few px into it so it reads as one grown shape */
+        .kb-popup{
+            position:absolute;left:0;
+            transform-origin:bottom center;
+            transform:translateX(-50%) scale(.4);
+            width:38px;height:38px;
+            background:#fff;border-radius:8px 8px 5px 5px;
+            box-shadow:0 3px 10px rgba(0,0,0,.35);
+            display:flex;align-items:center;justify-content:center;
+            font-size:19px;font-weight:500;color:#1a1a1a;
+            opacity:0;pointer-events:none;
+            transition:opacity .1s ease-out,transform .18s cubic-bezier(.34,1.56,.64,1);
+            z-index:5;
+        }
+        .kb-popup.show{opacity:1;transform:translateX(-50%) scale(1)}
+
+        .policy-field{margin-bottom:10px}
+        .policy-input-wrap{position:relative;width:100%;height:24px}
+        .policy-input{
+            width:100%;height:24px;border:1px solid #C4C4C4;border-radius:4px;
+            padding:0 8px;font-size:7px;font-family:inherit;
+            color:#1a1a1a;background:#fff;outline:none;
+            transition:all .25s ease;pointer-events:none;letter-spacing:.05px;
+        }
+        .policy-input::placeholder{color:#9E9E9E}
+        .policy-input.focus{border-color:#2E5DAA;box-shadow:0 0 0 1.5px rgba(46,93,170,.15)}
+        .policy-input.success{border-color:#22C55E;box-shadow:0 0 0 1.5px rgba(34,197,94,.12)}
+
+        .bottom-nav{
+            height:42px;background:#002677;
+            display:flex;align-items:center;
+            padding:5px 0;flex-shrink:0;
+        }
+        .nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
+        .nav-item svg{width:13px;height:13px}
+        .nav-item span{font-size:6px;font-weight:500;color:rgba(255,255,255,.55);letter-spacing:.05px;white-space:nowrap}
+        .nav-item.active span{color:#fff;font-weight:600}
+    </style>
+</head>
+<body>
+
+<div class="phone-outer">
+<div class="phone-wrapper">
+<div class="phone">
+    <div class="phone-notch"><div class="speaker"></div><div class="camera"></div></div>
+    <div class="screen">
+
+        <div class="header-wrap">
+        <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M2 8.5l5.5 5.5L13 8.5" opacity=".4"/><path d="M5 5.5l2.5 2.5L10 5.5" opacity=".7"/></svg>
+                <svg viewBox="0 0 20 14" fill="#fff"><rect x="0" y="5" width="2.5" height="9" rx=".5" opacity=".3"/><rect x="4" y="3" width="2.5" height="11" rx=".5" opacity=".5"/><rect x="8" y="1" width="2.5" height="13" rx=".5" opacity=".7"/><rect x="12" y="0" width="2.5" height="14" rx=".5"/></svg>
+                <svg viewBox="0 0 28 13" fill="none"><rect x=".5" y=".5" width="21" height="12" rx="2" stroke="#fff" stroke-opacity=".4"/><rect x="22.5" y="3.5" width="2" height="5" rx="1" fill="#fff" fill-opacity=".4"/><rect x="2" y="2" width="15" height="8.5" rx="1" fill="#fff"/></svg>
+            </div>
+        </div>
+
+        <div class="app-header">
+            <div class="header-row">
+                <div class="back-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></div>
+                <span class="header-title">Eligibility</span>
+                <div class="header-right">
+                    <div class="header-icon-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <div class="notif-dot"><span>2</span></div>
+                    </div>
+                    <div class="header-icon-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="tabs">
+                <div class="tab">Medicare Eligibility</div>
+                <div class="tab active">Medicaid Eligibility</div>
+            </div>
+        </div>
+        </div>
+
+        <div class="form-area" id="formArea">
+
+            <div class="policy-field">
+                <div class="field-label">Policy Number</div>
+                <div class="policy-input-wrap">
+                    <input type="text" class="policy-input" id="policyInput" placeholder="Enter policy number" readonly>
+                </div>
+            </div>
+
+            <div class="date-field" id="dateField">
+                <div class="field-label">Proposed Effective Date</div>
+                <div class="date-input-wrap">
+                    <input type="text" class="date-input" id="dateInput" placeholder="mm/dd/yyyy" readonly>
+                    <div class="date-icon" id="dateIconBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="date-field">
+                <div class="field-label">Date of Birth</div>
+                <div class="date-input-wrap">
+                    <input type="text" class="date-input" placeholder="mm/dd/yyyy" readonly>
+                    <div class="date-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label">Country</div>
+                <div class="field-box">
+                    <span>Select country</span>
+                    <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label">State</div>
+                <div class="field-box">
+                    <span>Select state</span>
+                    <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label">Zip Code</div>
+                <div class="field-box no-chev">
+                    <span>Enter zip code</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label">Select Gender</div>
+                <div class="field-box">
+                    <span>Select gender</span>
+                    <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5.354 36.796H13.448V23.093H26.552V36.796H34.646V15.685L20 5.129L5.354 15.685V36.796ZM1.5 40.5V13.833L20 0.5L38.5 13.833V40.5H22.698V26.796H17.302V40.5H1.5Z" fill="white"/>
+                </svg>
+                <span>Home</span>
+            </div>
+            <div class="nav-item">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.26 40C3.318 40 2.511 39.674 1.84 39.021C1.169 38.368 0.834 37.583 0.834 36.667V7.333C0.834 6.417 1.169 5.632 1.84 4.979C2.511 4.326 3.318 4 4.26 4H14.161C14.423 2.822 15.037 1.861 16.002 1.117C16.967 0.372 18.078 0 19.334 0C20.59 0 21.701 0.372 22.666 1.117C23.631 1.861 24.245 2.822 24.507 4H34.408C35.35 4 36.157 4.326 36.828 4.979C37.499 5.632 37.834 6.417 37.834 7.333V36.667C37.834 37.583 37.499 38.368 36.828 39.021C36.157 39.674 35.35 40 34.408 40H4.26ZM4.26 36.667H34.408V7.333H4.26V36.667ZM9.056 32H23.205V28.667H9.056V32ZM9.056 23.667H29.612V20.333H9.056V23.667ZM9.056 15.333H29.612V12H9.056V15.333ZM20.542 5.775C20.878 5.447 21.047 5.056 21.047 4.6C21.047 4.144 20.878 3.753 20.542 3.425C20.205 3.097 19.802 2.933 19.334 2.933C18.866 2.933 18.463 3.097 18.126 3.425C17.79 3.753 17.621 4.144 17.621 4.6C17.621 5.056 17.79 5.447 18.126 5.775C18.463 6.103 18.866 6.267 19.334 6.267C19.802 6.267 20.205 6.103 20.542 5.775Z" fill="white"/>
+                </svg>
+                <span>App Status</span>
+            </div>
+            <div class="nav-item">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.416 29.5V35.254H35.916V29.5H3.416ZM3.416 9.289H8.908C8.746 8.997 8.624 8.651 8.543 8.251C8.461 7.851 8.421 7.472 8.421 7.115C8.421 5.557 8.968 4.232 10.062 3.139C11.157 2.046 12.473 1.5 14.011 1.5C15.008 1.5 15.926 1.752 16.765 2.255C17.605 2.758 18.29 3.393 18.821 4.162L19.666 5.427L20.544 4.162C21.085 3.361 21.768 2.717 22.591 2.23C23.414 1.743 24.303 1.5 25.256 1.5C26.838 1.5 28.176 2.041 29.27 3.123C30.364 4.205 30.911 5.535 30.911 7.115C30.911 7.472 30.876 7.823 30.805 8.17C30.735 8.516 30.618 8.889 30.456 9.289H35.916C36.793 9.289 37.555 9.611 38.199 10.255C38.844 10.899 39.166 11.659 39.166 12.535V35.254C39.166 36.131 38.844 36.891 38.199 37.535C37.555 38.178 36.793 38.5 35.916 38.5H3.416C2.539 38.5 1.778 38.178 1.133 37.535C0.488 36.891 0.166 36.131 0.166 35.254V12.535C0.166 11.659 0.488 10.899 1.133 10.255C1.778 9.611 2.539 9.289 3.416 9.289ZM3.416 25.388H35.916V12.535H24.508L29.124 18.896L26.524 20.812L19.666 11.399L12.808 20.812L10.209 18.896L14.791 12.535H3.416V25.388ZM15.726 8.794C16.186 8.335 16.416 7.775 16.416 7.115C16.416 6.455 16.186 5.895 15.726 5.435C15.265 4.976 14.704 4.746 14.044 4.746C13.383 4.746 12.822 4.976 12.362 5.435C11.901 5.895 11.671 6.455 11.671 7.115C11.671 7.775 11.901 8.335 12.362 8.794C12.822 9.254 13.383 9.484 14.044 9.484C14.704 9.484 15.265 9.254 15.726 8.794ZM25.256 9.484C25.939 9.484 26.51 9.254 26.97 8.794C27.431 8.335 27.661 7.775 27.661 7.115C27.661 6.455 27.431 5.895 26.97 5.435C26.51 4.976 25.939 4.746 25.256 4.746C24.617 4.746 24.067 4.976 23.607 5.435C23.146 5.895 22.916 6.455 22.916 7.115C22.916 7.775 23.146 8.335 23.607 8.794C24.067 9.254 24.617 9.484 25.256 9.484Z" fill="white"/>
+                </svg>
+                <span>Commission</span>
+            </div>
+            <div class="nav-item active">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clipElig)">
+                        <rect x="2.5" y="5.5" width="36" height="30" fill="#00BED5"/>
+                        <path d="M3.789 37.5C2.901 37.5 2.131 37.188 1.478 36.564C0.826 35.939 0.5 35.202 0.5 34.352V6.648C0.5 5.798 0.826 5.061 1.478 4.436C2.131 3.812 2.901 3.5 3.789 3.5H37.211C38.099 3.5 38.869 3.812 39.522 4.436C40.174 5.061 40.5 5.798 40.5 6.648V34.352C40.5 35.202 40.174 35.939 39.522 36.564C38.869 37.188 38.099 37.5 37.211 37.5H3.789ZM3.789 34.352H37.211V6.648H3.789V34.352ZM6.684 29.944H16.553V26.167H6.684V29.944ZM25.533 26.167L35.303 16.817L32.49 14.125L25.533 20.831L22.72 18.139L19.957 20.831L25.533 26.167ZM6.684 22.389H16.553V18.611H6.684V22.389ZM6.684 14.833H16.553V11.056H6.684V14.833Z" fill="white"/>
+                    </g>
+                    <defs><clipPath id="clipElig"><rect width="40" height="40" fill="white"/></clipPath></defs>
+                </svg>
+                <span>Eligibility</span>
+            </div>
+        </div>
+
+        <!-- Bottom-sheet date wheel picker (native mobile pattern) -->
+        <div class="sheet-scrim" id="sheetScrim"></div>
+        <div class="date-sheet" id="dateSheet">
+            <div class="sheet-grabber"></div>
+            <div class="sheet-header">
+                <span class="sheet-title">Proposed Effective Date</span>
+                <span class="sheet-btn" id="sheetDone">Done</span>
+            </div>
+            <div class="wheel-row">
+                <div class="wheel-band"></div>
+                <div class="wheel-col"><ul class="wheel-list" id="wheelMonth"></ul></div>
+                <div class="wheel-col"><ul class="wheel-list" id="wheelDay"></ul></div>
+                <div class="wheel-col"><ul class="wheel-list" id="wheelYear"></ul></div>
+            </div>
+        </div>
+
+        <!-- Fake on-screen keyboard (native mobile pattern) -->
+        <div class="kb-accessory" id="kbAccessory">
+            <div class="kb-done-bar"><span class="sheet-btn" id="kbDone">Done</span></div>
+            <div class="kb-suggestions"><span>POL-2048371</span><span>Policy</span><span>Search Web</span></div>
+            <div class="keyboard" id="keyboard">
+                <div class="kb-letters" id="kbLetters">
+                    <div class="kb-row"><div class="kb-key" data-key="Q">Q</div><div class="kb-key" data-key="W">W</div><div class="kb-key" data-key="E">E</div><div class="kb-key" data-key="R">R</div><div class="kb-key" data-key="T">T</div><div class="kb-key" data-key="Y">Y</div><div class="kb-key" data-key="U">U</div><div class="kb-key" data-key="I">I</div><div class="kb-key" data-key="O">O</div><div class="kb-key" data-key="P">P</div></div>
+                    <div class="kb-row"><div class="kb-key" data-key="A">A</div><div class="kb-key" data-key="S">S</div><div class="kb-key" data-key="D">D</div><div class="kb-key" data-key="F">F</div><div class="kb-key" data-key="G">G</div><div class="kb-key" data-key="H">H</div><div class="kb-key" data-key="J">J</div><div class="kb-key" data-key="K">K</div><div class="kb-key" data-key="L">L</div></div>
+                    <div class="kb-row"><div class="kb-key wide">&#8679;</div><div class="kb-key" data-key="Z">Z</div><div class="kb-key" data-key="X">X</div><div class="kb-key" data-key="C">C</div><div class="kb-key" data-key="V">V</div><div class="kb-key" data-key="B">B</div><div class="kb-key" data-key="N">N</div><div class="kb-key" data-key="M">M</div><div class="kb-key wide">&#9003;</div></div>
+                    <div class="kb-row"><div class="kb-key wide" id="kbToNumbers">123</div><div class="kb-key space"></div><div class="kb-key wide">return</div></div>
+                </div>
+                <div class="kb-numbers" id="kbNumbers">
+                    <div class="kb-row"><div class="kb-key" data-key="1">1</div><div class="kb-key" data-key="2">2</div><div class="kb-key" data-key="3">3</div><div class="kb-key" data-key="4">4</div><div class="kb-key" data-key="5">5</div><div class="kb-key" data-key="6">6</div><div class="kb-key" data-key="7">7</div><div class="kb-key" data-key="8">8</div><div class="kb-key" data-key="9">9</div><div class="kb-key" data-key="0">0</div></div>
+                    <div class="kb-row"><div class="kb-key" data-key="-">-</div><div class="kb-key">/</div><div class="kb-key">:</div><div class="kb-key">;</div><div class="kb-key">(</div><div class="kb-key">)</div><div class="kb-key">$</div><div class="kb-key">&amp;</div><div class="kb-key">@</div><div class="kb-key">"</div></div>
+                    <div class="kb-row"><div class="kb-key wide">#+=</div><div class="kb-key">.</div><div class="kb-key">,</div><div class="kb-key">?</div><div class="kb-key">!</div><div class="kb-key">'</div><div class="kb-key wide">&#9003;</div></div>
+                    <div class="kb-row"><div class="kb-key wide">ABC</div><div class="kb-key space"></div><div class="kb-key wide">return</div></div>
+                </div>
+                <div class="kb-popup" id="kbPopup"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+</div>
+
+<script>
+const dateInput = document.getElementById('dateInput');
+const dateIconBtn = document.getElementById('dateIconBtn');
+const policyInput = document.getElementById('policyInput');
+
+const sheetScrim = document.getElementById('sheetScrim');
+const dateSheet = document.getElementById('dateSheet');
+const sheetDone = document.getElementById('sheetDone');
+
+const kbAccessory = document.getElementById('kbAccessory');
+const kbDone = document.getElementById('kbDone');
+const keyboardEl = document.getElementById('keyboard');
+const kbToNumbers = document.getElementById('kbToNumbers');
+const kbPopup = document.getElementById('kbPopup');
+const letterKeys = {};
+document.querySelectorAll('#kbLetters .kb-key[data-key]').forEach(k => letterKeys[k.dataset.key] = k);
+const numberKeys = {};
+document.querySelectorAll('#kbNumbers .kb-key[data-key]').forEach(k => numberKeys[k.dataset.key] = k);
+
+// Month/day wheels are tripled (3 laps) so the visible window always has real
+// neighbors to show, no matter which value sits in the middle — real wheel pickers
+// never show a blank row. Years aren't cyclical, so instead we size a contiguous
+// range that's guaranteed to cover both "today" and the target date with padding.
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_WHEEL = [...MONTHS, ...MONTHS, ...MONTHS];
+const monthIdx = abbr => 12 + MONTHS.indexOf(abbr);
+
+const DAYS = Array.from({length:31}, (_,i)=>String(i+1));
+const DAYS_WHEEL = [...DAYS, ...DAYS, ...DAYS];
+const dayIdx = d => 31 + DAYS.indexOf(String(d));
+
+const TODAY = new Date();
+const yStart = Math.min(TODAY.getFullYear(), 2024) - 2;
+const yEnd = Math.max(TODAY.getFullYear(), 2024) + 2;
+const YEARS = [];
+for(let y = yStart; y <= yEnd; y++) YEARS.push(String(y));
+const yearIdx = y => YEARS.indexOf(String(y));
+
+const ROW_H = 18;
+const WHEEL_CENTER = 2; // 5 visible rows (0-4), center row index
+
+const calSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+const POLICY_NUM = 'POL-2048371';
+
+let running = false;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function buildWheel(ulId, items){
+    const ul = document.getElementById(ulId);
+    ul.innerHTML = items.map(t => `<li>${t}</li>`).join('');
+    return ul;
+}
+function setWheelIndex(ul, index, animate){
+    ul.style.transition = animate ? '' : 'none';
+    ul.style.transform = `translateY(${-(index - WHEEL_CENTER) * ROW_H}px)`;
+    if(!animate){ ul.offsetHeight; ul.style.transition = ''; }
+}
+
+function reset(){
+    // date sheet
+    dateInput.value = '';
+    dateInput.classList.remove('focus');
+    dateIconBtn.classList.remove('pressed','active');
+    dateIconBtn.innerHTML = calSvg;
+    sheetScrim.classList.remove('show');
+    dateSheet.classList.remove('show');
+    sheetDone.classList.remove('pressed');
+
+    // Default = today's date (matches native picker convention: an unset date field
+    // opens centered on "now", not an arbitrary date).
+    const wm = buildWheel('wheelMonth', MONTHS_WHEEL);
+    const wd = buildWheel('wheelDay', DAYS_WHEEL);
+    const wy = buildWheel('wheelYear', YEARS);
+    setWheelIndex(wm, monthIdx(MONTHS[TODAY.getMonth()]), false);
+    setWheelIndex(wd, dayIdx(TODAY.getDate()), false);
+    setWheelIndex(wy, yearIdx(TODAY.getFullYear()), false);
+
+    // policy field + keyboard
+    policyInput.value = '';
+    policyInput.placeholder = 'Enter policy number';
+    policyInput.classList.remove('focus','success');
+    kbAccessory.classList.remove('show');
+    keyboardEl.classList.remove('numeric-mode');
+    kbPopup.classList.remove('show');
+    Object.values(letterKeys).forEach(k => k.classList.remove('active'));
+    Object.values(numberKeys).forEach(k => k.classList.remove('active'));
+}
+
+function showKeyPress(keyEl, char, duration){
+    // Use offsetLeft/offsetWidth (layout-space, relative to keyboardEl as offsetParent)
+    // rather than getBoundingClientRect (visual/viewport space) — the phone mockup sits
+    // inside a scale() transform, so viewport-space measurements assigned directly as
+    // CSS px would land 1.2x+ off from the intended spot once the transform re-scales them.
+    const popupW = 38, popupH = 38, overlap = 7, edgeMargin = 2;
+    const kbWidth = keyboardEl.clientWidth;
+    // Center on the key, but clamp so edge keys (P, Q, A, Z...) never push the
+    // wider popup past the keyboard bounds — real keyboards shift it inward instead.
+    const rawX = keyEl.offsetLeft + keyEl.offsetWidth / 2;
+    const minX = popupW / 2 + edgeMargin;
+    const maxX = kbWidth - popupW / 2 - edgeMargin;
+    const centerX = Math.max(minX, Math.min(maxX, rawX));
+    kbPopup.textContent = char.toUpperCase();
+    kbPopup.style.left = centerX + 'px';
+    kbPopup.style.top = (keyEl.offsetTop - popupH + overlap) + 'px';
+    kbPopup.classList.add('show');
+    keyEl.classList.add('active');
+    setTimeout(() => {
+        kbPopup.classList.remove('show');
+        keyEl.classList.remove('active');
+    }, duration);
+}
+
+// Types on the fake keyboard, switching to the numbers/symbols layout (like a real
+// phone) once the text needs a digit or symbol, and popping a key callout per character.
+async function typeOnKeyboard(el, text, charMs){
+    let numericMode = false;
+    for(let i = 0; i < text.length; i++){
+        const ch = text[i];
+        const needsNumeric = !/[A-Za-z]/.test(ch);
+        if(needsNumeric && !numericMode){
+            await tapBtn(kbToNumbers);
+            keyboardEl.classList.add('numeric-mode');
+            numericMode = true;
+            await sleep(260);
+        }
+        const keyEl = numericMode ? numberKeys[ch] : letterKeys[ch.toUpperCase()];
+        el.value = text.slice(0, i + 1);
+        if(keyEl) showKeyPress(keyEl, ch, charMs - 20);
+        await sleep(charMs);
+    }
+}
+
+async function tapBtn(el){
+    el.classList.add('pressed');
+    await sleep(140);
+    el.classList.remove('pressed');
+}
+
+async function run(){
+    if(running) return;
+    running = true;
+    reset();
+
+    await sleep(2200);
+
+    // --- Policy Number field (now first on screen): focus -> keyboard slides up -> type -> Done -> success (validated on dismiss) ---
+    policyInput.classList.add('focus');
+    kbAccessory.classList.add('show');
+    await sleep(650);
+    await typeOnKeyboard(policyInput, POLICY_NUM, 340);
+    await sleep(750);
+
+    await tapBtn(kbDone);
+    kbAccessory.classList.remove('show');
+    await sleep(600);
+    policyInput.classList.remove('focus');
+    policyInput.classList.add('success');
+    await sleep(2300);
+
+    policyInput.classList.remove('success');
+    await sleep(1500);
+
+    // --- Proposed Effective Date field (second on screen): tap icon -> bottom sheet + scrim (native mobile date picker) ---
+    dateIconBtn.classList.add('pressed');
+    await sleep(150);
+    dateIconBtn.classList.remove('pressed');
+    dateIconBtn.classList.add('active');
+    dateInput.classList.add('focus');
+
+    sheetScrim.classList.add('show');
+    dateSheet.classList.add('show');
+    await sleep(900);
+
+    // Wheels settle one at a time — month, then day, then year — so each change
+    // is its own visible step instead of all three blurring past together.
+    const wm = document.getElementById('wheelMonth');
+    const wd = document.getElementById('wheelDay');
+    const wy = document.getElementById('wheelYear');
+    setWheelIndex(wm, monthIdx('Mar'), true);
+    await sleep(1300);
+    setWheelIndex(wd, dayIdx('15'), true);
+    await sleep(1300);
+    setWheelIndex(wy, yearIdx('2024'), true);
+    await sleep(1300);
+
+    await tapBtn(sheetDone);
+    sheetScrim.classList.remove('show');
+    dateSheet.classList.remove('show');
+    await sleep(550);
+
+    dateIconBtn.classList.remove('active');
+    dateInput.value = '03/15/2024';
+    await sleep(650);
+    dateInput.classList.remove('focus');
+    // settles to neutral gray — no success color, selection itself is the confirmation
+    await sleep(1600);
+
+    reset();
+    await sleep(1900);
+    running = false;
+    run();
+}
+
+window.addEventListener('load', () => setTimeout(run, 500));
+</script>
+
+</body>
+</html>
