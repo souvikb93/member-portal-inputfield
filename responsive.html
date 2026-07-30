@@ -24,9 +24,9 @@
            px value inside it untouched) renders correctly at any container size —
            198px, 153px, or anything else — from this one file. */
         .phone-outer{
-            width:100%;max-width:430px;margin:0 auto;
-            aspect-ratio:210/442.5;
+            width:100%;height:100%;max-width:430px;margin:0 auto;
             display:flex;align-items:center;justify-content:center;
+            overflow:hidden;
         }
         .phone-wrapper{
             transform-origin:center center;
@@ -449,14 +449,25 @@
 </div>
 
 <script>
-// Scales the 210px-native phone frame to fill whatever width .phone-outer actually
-// renders at (a Framer embed slot, or this page's own viewport) — same design, any size.
+// Scales the 210x442.5-native phone frame to fit inside .phone-outer's actual
+// measured box (a Framer embed slot, or this page's own viewport) — fit to whichever
+// axis is tighter (like object-fit:contain) so the frame never overflows either
+// dimension, since an embed's width and height are set independently and won't
+// generally match the phone's own aspect ratio. BLEED accounts for the phone's own
+// box-shadow (the navy/blue rim extends 3px past the box on each side) so that rim
+// never gets clipped even at the tightest fit.
 const phoneOuter = document.querySelector('.phone-outer');
 const phoneWrapper = document.querySelector('.phone-wrapper');
 const NATIVE_PHONE_WIDTH = 210;
+const NATIVE_PHONE_HEIGHT = 442.5;
+const BLEED = 6; // 3px box-shadow rim on each side
 function fitPhoneScale(){
-    const w = phoneOuter.clientWidth;
-    if (w > 0) phoneWrapper.style.transform = `scale(${w / NATIVE_PHONE_WIDTH})`;
+    const w = phoneOuter.clientWidth - BLEED;
+    const h = phoneOuter.clientHeight - BLEED;
+    if (w > 0 && h > 0) {
+        const scale = Math.min(w / NATIVE_PHONE_WIDTH, h / NATIVE_PHONE_HEIGHT);
+        phoneWrapper.style.transform = `scale(${scale})`;
+    }
 }
 if (window.ResizeObserver) {
     new ResizeObserver(fitPhoneScale).observe(phoneOuter);
